@@ -857,9 +857,8 @@ export default function Home({ slots = [] }: { slots?: string[] }) {
             <div className={styles["preloader"]}>
               <div className={styles["div-129"]}>
                 <div className={styles["div-130"]}>
-                  <SvgGraphic className={styles["svg-11"]} html={"<svg viewBox=\"0 0 100 100\" data-f2c-idx=\"1017\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\".8\" data-f2c-idx=\"1018\"><circle cx=\"50\" cy=\"50\" r=\"46\" data-f2c-idx=\"1019\"></circle><circle cx=\"50\" cy=\"50\" r=\"40\" data-f2c-idx=\"1020\"></circle><g stroke-linecap=\"round\" data-f2c-idx=\"1021\"><path d=\"M50 4v8M50 88v8M4 50h8M88 50h8M17.5 17.5l5.6 5.6M76.9 76.9l5.6 5.6M82.5 17.5l-5.6 5.6M23.1 76.9l-5.6 5.6\" data-f2c-idx=\"1022\"></path></g></g><text x=\"50\" y=\"66\" text-anchor=\"middle\" font-family=\"Della Respira, serif\" font-style=\"italic\" font-size=\"40\" fill=\"currentColor\" data-f2c-idx=\"1023\" style=\"font-family:&quot;Della Respira&quot;, serif;font-size:40px;font-weight:400;color:rgb(230, 192, 141);text-align:start;\">B</text></svg>"} />
+                  <img className={styles["preloader-logo"]} src="/LOGO.png" alt="" width={786} height={981} draggable={false} />
                 </div>
-                <div className={styles["div-131"]}>{slots[85] ?? "Bordò"}</div>
               </div>
             </div>
           </div>
