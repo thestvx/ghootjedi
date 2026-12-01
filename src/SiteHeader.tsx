@@ -3,13 +3,13 @@ import { SvgGraphic } from "./RichText"
 
 export default function SiteHeader({ slots = [] }: { slots?: string[] }) {
   return (
-      <header className={styles["closed"]}>
+      <header className={styles["closed"]} data-site-header>
         <div className={styles["bar"]}>
           <div className={styles["space-l"]} />
           <div className={styles["bar-row"]}>
             <div className={styles["left-3"]}>
-              <button className={styles["menu-button"]}>
-                <div className={styles["plus"]}>
+              <button className={styles["menu-button"]} data-menu-toggle aria-expanded="false">
+                <div className={styles["plus"]} data-menu-plus>
                   <div className={styles["line-h"]} />
                   <div className={styles["line-v"]} />
                 </div>
@@ -56,9 +56,9 @@ export default function SiteHeader({ slots = [] }: { slots?: string[] }) {
           </div>
           <div className={styles["space-l"]} />
         </div>
-        <div className={styles["drawer"]}>
+        <div className={styles["drawer"]} data-menu-drawer>
           <div className={styles["space-56"]} />
-          <div className={styles["pattern-2"]}>
+          <div className={styles["pattern-2"]} data-menu-pattern>
             <div className={styles["div-40"]}>
               <img className={styles["img-13"]} src={slots[3] ?? "https://framerusercontent.com/images/0zioPpBzvT7rOCH474Xd8WY5QSs.png?width=1440&height=900"} alt="" />
             </div>

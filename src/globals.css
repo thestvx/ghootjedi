@@ -50,3 +50,165 @@ body {
   letter-spacing: normal;
   margin: 0;
 }
+
+html { scroll-behavior: smooth; }
+html, body { overflow-x: hidden; }
+body [data-bordo-app] { position: relative; overflow: hidden; }
+body [data-site-shell] { will-change: transform; }
+
+body [data-preloader] [data-preloader-panel] {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  width: 1440px;
+  height: 900px;
+  transition: transform 1s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.6s ease;
+}
+body [data-preloader] [data-preloader-mark] { width: 100px; height: 100px; animation: bordoSpin 12s linear infinite; }
+body [data-preloader] [data-preloader-mark] svg { width: 100%; height: 100%; }
+body [data-preloader] [data-preloader-word] { animation: bordoPreloaderWord 1.6s ease-in-out infinite alternate; }
+body [data-preloader][data-done] [data-preloader-panel] { transform: translateY(-100%); opacity: 0; }
+
+body [data-hero-title] [data-hero-script] {
+  clip-path: inset(0 100% 0 0);
+  filter: blur(6px);
+  opacity: 0.4;
+  transform: translateX(80px);
+}
+body[data-preloader-done="true"] [data-hero-title][data-hero-ready] [data-hero-script] {
+  animation: bordoHeroScript 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+}
+body [data-hero-title] [data-hero-letters] span {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(18px) scale(0.96);
+}
+body[data-preloader-done="true"] [data-hero-title][data-hero-ready] [data-hero-letters] span {
+  animation: bordoHeroLetter 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(0.25s + var(--letter-index, 0) * 0.06s);
+}
+body [data-hero-label],
+body [data-hero-address] {
+  opacity: 0;
+  transform: translateY(20px);
+}
+body[data-preloader-done="true"] [data-hero-label] {
+  animation: bordoHeroAppear 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards;
+}
+body[data-preloader-done="true"] [data-hero-address] {
+  animation: bordoHeroAppear 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.75s forwards;
+}
+body [data-scroll-cue] {
+  opacity: 0;
+  transform: translate(-50%, 10px);
+}
+body[data-preloader-done="true"] [data-scroll-cue] {
+  animation: bordoCueIn 0.8s ease 2s forwards, bordoCueBob 3.2s ease-in-out 2.8s infinite;
+}
+
+body [data-divider-left],
+body [data-divider-right] { transform: scaleX(0); }
+body [data-divider-left] { transform-origin: left center; }
+body [data-divider-right] { transform-origin: right center; }
+body [data-divider-ornament] { opacity: 0; transform: rotate(45deg) scale(0.4); }
+body[data-preloader-done="true"] [data-divider-left] {
+  animation: bordoDividerLeft 1.4s cubic-bezier(0.16, 1, 0.3, 1) 1.5s forwards;
+}
+body[data-preloader-done="true"] [data-divider-right] {
+  animation: bordoDividerRight 1.4s cubic-bezier(0.16, 1, 0.3, 1) 1.5s forwards;
+}
+body[data-preloader-done="true"] [data-divider-ornament] {
+  animation: bordoDividerOrnament 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.4s forwards;
+}
+
+body [data-marquee-track] {
+  animation: bordoMarquee 27s linear infinite;
+  animation-play-state: paused;
+  will-change: transform;
+}
+body [data-marquee][data-marquee-running="true"] [data-marquee-track] { animation-play-state: running; }
+body [data-ring-loop] { animation: bordoSpin 12s linear infinite; }
+
+body [data-site-header] {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 500;
+  height: 75px;
+  overflow: clip;
+  transform: none;
+}
+body [data-site-header][data-menu-open="true"] { height: 900px; overflow: visible; }
+body [data-menu-drawer] {
+  bottom: -825px;
+  background-color: rgba(20, 3, 4, 0.98);
+  transform: none;
+  transition: bottom 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+body [data-site-header][data-menu-open="true"] [data-menu-drawer] { bottom: 0; }
+body [data-menu-pattern] { transition: opacity 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.35s; }
+body [data-site-header][data-menu-open="true"] [data-menu-pattern] { opacity: 0.5; }
+body [data-menu-plus] { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+body [data-site-header][data-menu-open="true"] [data-menu-plus] { transform: rotate(135deg); }
+body [data-menu-drawer] a {
+  opacity: 0;
+  transform: translateY(72px);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+}
+body [data-site-header][data-menu-open="true"] [data-menu-drawer] a { opacity: 1; transform: translateY(0); }
+body [data-menu-drawer] a i { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+body [data-menu-drawer] a:hover i { transform: translateY(-100%); }
+
+body [data-review-track] { cursor: grab; }
+body [data-review-track][data-dragging="true"] { cursor: grabbing; }
+body [data-review-rail] { will-change: transform; }
+body [data-smoke-canvas] canvas {
+  position: fixed;
+  inset: 0;
+  width: 1440px;
+  height: 900px;
+  pointer-events: none;
+}
+
+@keyframes bordoSpin { to { transform: rotate(360deg); } }
+@keyframes bordoPreloaderWord { from { opacity: 0.55; letter-spacing: 9px; } to { opacity: 1; letter-spacing: 7px; } }
+@keyframes bordoHeroScript {
+  0% { clip-path: inset(0 100% 0 0); filter: blur(6px); opacity: 0.4; transform: translateX(80px); }
+  100% { clip-path: inset(0 0 0 0); filter: blur(0); opacity: 1; transform: translateX(0); }
+}
+@keyframes bordoHeroLetter {
+  0% { opacity: 0; filter: blur(6px); transform: translateY(18px) scale(0.96); }
+  100% { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
+}
+@keyframes bordoHeroAppear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes bordoCueIn {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to { opacity: 0.8; transform: translate(-50%, 0); }
+}
+@keyframes bordoCueBob {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 8px); }
+}
+@keyframes bordoDividerLeft { to { transform: scaleX(1); } }
+@keyframes bordoDividerRight { to { transform: scaleX(1); } }
+@keyframes bordoDividerOrnament {
+  0% { opacity: 0; transform: rotate(45deg) scale(0.4); }
+  100% { opacity: 1; transform: rotate(45deg) scale(1); }
+}
+@keyframes bordoMarquee {
+  from { transform: translate3d(-366.802px, 0, 0); }
+  to { transform: translate3d(-1905.352px, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body [data-preloader] { display: none; }
+  body *, body *::before, body *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
