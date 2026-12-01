@@ -153,6 +153,40 @@ a[aria-label="Bordo, back to home"]::after {
         nodes[i].style.display = "none";
       }
     }
+
+    var marks = document.querySelectorAll(".au-pl__mark");
+    for (var m = 0; m < marks.length; m++) {
+      var svg = marks[m].querySelector("svg");
+      if (svg && !svg.getAttribute("data-ghoot-preloader")) {
+        svg.setAttribute("data-ghoot-preloader", "1");
+        var text = svg.querySelector("text");
+        if (text && text.parentNode) {
+          var image = document.createElementNS("http://www.w3.org/2000/svg", "image");
+          image.setAttribute("href", "/minilogo03.png");
+          image.setAttribute("x", "30");
+          image.setAttribute("y", "30");
+          image.setAttribute("width", "40");
+          image.setAttribute("height", "40");
+          image.setAttribute("preserveAspectRatio", "xMidYMid meet");
+          text.parentNode.replaceChild(image, text);
+        }
+      }
+    }
+
+    var words = document.querySelectorAll(".au-pl__word");
+    for (var w = 0; w < words.length; w++) {
+      var word = words[w];
+      if (!word.getAttribute("data-ghoot-preloader")) {
+        word.setAttribute("data-ghoot-preloader", "1");
+        var phrases = ["DISCOVER THE SAHARA", "LIVE THE JOURNEY"];
+        var index = 0;
+        word.textContent = phrases[0];
+        window.setInterval(function () {
+          index = (index + 1) % phrases.length;
+          word.textContent = phrases[index];
+        }, 1200);
+      }
+    }
   }
 
   function run() {
