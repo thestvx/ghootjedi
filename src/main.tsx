@@ -1,9 +1,10 @@
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
-import Page from "./Home"
+import GhootJedi from "./GhootJedi"
+import "./ghoot.css"
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <Page />
-  </StrictMode>
+    <GhootJedi />
+  </StrictMode>,
 )
