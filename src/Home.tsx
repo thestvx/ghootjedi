@@ -68,16 +68,16 @@ import DietaryLegend from "./DietaryLegend"
 
 export default function Home({ slots = [] }: { slots?: string[] }) {
   return (
-    <div data-bordo-app>
+    <>
       <RevealWatcher />
-      <div className={styles["div-70"]} data-site-shell>
+      <div className={styles["div-70"]}>
         <div className={styles["div-71"]}>
           <div className={styles["div-72"]}>
             <main className={styles["main"]}>
               <section className={styles["hero"]}>
                 <div className={styles["hero-photo"]}>
                   <div className={styles["div-73"]}>
-                    <div className={styles["div-74"]} data-hero-parallax>
+                    <div className={styles["div-74"]}>
                       <img className={styles["img-24"]} src={slots[0] ?? "https://framerusercontent.com/images/7SJukYKWFJuRzYOwHD250RfqILg.jpg?width=1500&height=1130"} alt="" />
                     </div>
                   </div>
@@ -86,9 +86,9 @@ export default function Home({ slots = [] }: { slots?: string[] }) {
                 <div className={styles["hero-content"]}>
                   <div className={styles["hero-title"]}>
                     <div className={styles["hero-title-text"]}>
-                      <h1 className={styles["h1"]} data-hero-title>
-                        <div className={styles["div-75"]} data-hero-script>{slots[1] ?? "Pure"}</div>
-                        <div className={styles["div-76"]} data-hero-letters>
+                      <h1 className={styles["h1"]}>
+                        <div className={styles["div-75"]}>{slots[1] ?? "Pure"}</div>
+                        <div className={styles["div-76"]}>
                           <span className={styles["span-76"]}>{slots[2] ?? "I"}</span>
                           <span className={styles["span-77"]}>{slots[3] ?? "T"}</span>
                           <span className={styles["span-78"]}>{slots[4] ?? "A"}</span>
@@ -112,18 +112,18 @@ export default function Home({ slots = [] }: { slots?: string[] }) {
                         <HeroDivider slots={[]} />
                       </div>
                     </div>
-                    <div className={styles["div-79"]} data-hero-label>
+                    <div className={styles["div-79"]}>
                       <p className={styles["p-66"]}>{slots[14] ?? "Italian Restaurant · Mayfair"}</p>
                     </div>
                   </div>
                 </div>
-                <div className={styles["hero-address"]} data-hero-address>
+                <div className={styles["hero-address"]}>
                   <MapPin slots={[]} />
                   <div className={styles["div-80"]}>
                     <p className={styles["p-67"]}>{slots[15] ?? "14 Mayfair Passage, London"}</p>
                   </div>
                 </div>
-                <a className={styles["scroll-cue"]} href="./#story" data-scroll-cue>
+                <a className={styles["scroll-cue"]} href="./#story">
                   <ChevronDown slots={[]} />
                 </a>
               </section>
@@ -187,7 +187,7 @@ export default function Home({ slots = [] }: { slots?: string[] }) {
                   </div>
                 </div>
                 <a className={styles["seal"]} href="./">
-                  <div className={styles["ring"]} data-ring-loop>
+                  <div className={styles["ring"]}>
                     <div className={styles["div-86"]}>
                       <img className={styles["img-28"]} src={slots[27] ?? "https://framerusercontent.com/images/e4ACrIoo38w7XmD1Uqz1KXmGLs.png?width=480&height=480"} alt="" />
                     </div>
@@ -285,9 +285,9 @@ export default function Home({ slots = [] }: { slots?: string[] }) {
                   </div>
                 </div>
               </section>
-              <div className={styles["marquee"]} data-marquee>
+              <div className={styles["marquee"]}>
                 <div className={styles["div-77"]}>
-                  <div className={styles["ticker"]} data-marquee-track>
+                  <div className={styles["ticker"]}>
                     <div className={styles["div-95"]}>
                       <div className={styles["p-68"]}>
                         <span className={styles["span-88"]}>{slots[36] ?? "Starters"}</span>
@@ -730,10 +730,10 @@ export default function Home({ slots = [] }: { slots?: string[] }) {
                     </div>
                   </div>
                 </div>
-                <div className={styles["reviews-slider"]} data-reviews>
+                <div className={styles["reviews-slider"]}>
                   <div className={styles["div-120"]}>
-                    <div className={styles["div-121"]} data-review-track>
-                      <div className={styles["div-122"]} data-review-rail>
+                    <div className={styles["div-121"]}>
+                      <div className={styles["div-122"]}>
                         <div className={styles["div-123"]}>
                           <div className={styles["div-124"]}>
                             <div className={styles["div-125"]}>
@@ -811,30 +811,30 @@ export default function Home({ slots = [] }: { slots?: string[] }) {
                     <States
                       a={<>
                         <div className={styles["div-128"]}>
-                          <button className={styles["button"]} data-review-prev aria-label="Previous review">
+                          <button className={styles["button"]}>
                             <SvgGraphic className={styles["svg-8"]} html={"<svg viewBox=\"0 0 40 10\" width=\"34\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" data-f2c-idx=\"1000\"><path d=\"M40 5H2M7 1 2 5l5 4\" data-f2c-idx=\"1001\"></path></svg>"} />
                           </button>
-                          <div className={styles["span-98"]} data-review-count>
+                          <div className={styles["span-98"]}>
                             <b className={styles["b"]}>{"01"}</b>
                             {" / "}
                             {"04"}
                           </div>
-                          <button className={styles["button"]} data-review-next aria-label="Next review">
+                          <button className={styles["button"]}>
                             <SvgGraphic className={styles["svg-8"]} html={"<svg viewBox=\"0 0 40 10\" width=\"34\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" data-f2c-idx=\"1005\"><path d=\"M0 5h38M33 1l5 4-5 4\" data-f2c-idx=\"1006\"></path></svg>"} />
                           </button>
                         </div>
                       </>}
                       b={<>
                         <div className={styles["div-128"]}>
-                          <button className={styles["button-2"]} data-review-prev aria-label="Previous review">
+                          <button className={styles["button-2"]}>
                             <SvgGraphic className={styles["svg-9"]} html={"<svg viewBox=\"0 0 40 10\" width=\"34\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" data-f2c-idx=\"1000\"><path d=\"M40 5H2M7 1 2 5l5 4\" data-f2c-idx=\"1001\"></path></svg>"} />
                           </button>
-                          <div className={styles["span-99"]} data-review-count>
+                          <div className={styles["span-99"]}>
                             <b className={styles["b"]}>{"04"}</b>
                             {" / "}
                             {"04"}
                           </div>
-                          <button className={styles["button"]} data-review-next aria-label="Next review">
+                          <button className={styles["button"]}>
                             <SvgGraphic className={styles["svg-10"]} html={"<svg viewBox=\"0 0 40 10\" width=\"34\" height=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" data-f2c-idx=\"1005\"><path d=\"M0 5h38M33 1l5 4-5 4\" data-f2c-idx=\"1006\"></path></svg>"} />
                           </button>
                         </div>
@@ -854,12 +854,12 @@ export default function Home({ slots = [] }: { slots?: string[] }) {
                 </div>
               </section>
             </main>
-            <div className={styles["preloader"]} data-preloader>
-              <div className={styles["div-129"]} data-preloader-panel>
-                <div className={styles["div-130"]} data-preloader-mark>
+            <div className={styles["preloader"]}>
+              <div className={styles["div-129"]}>
+                <div className={styles["div-130"]}>
                   <SvgGraphic className={styles["svg-11"]} html={"<svg viewBox=\"0 0 100 100\" data-f2c-idx=\"1017\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\".8\" data-f2c-idx=\"1018\"><circle cx=\"50\" cy=\"50\" r=\"46\" data-f2c-idx=\"1019\"></circle><circle cx=\"50\" cy=\"50\" r=\"40\" data-f2c-idx=\"1020\"></circle><g stroke-linecap=\"round\" data-f2c-idx=\"1021\"><path d=\"M50 4v8M50 88v8M4 50h8M88 50h8M17.5 17.5l5.6 5.6M76.9 76.9l5.6 5.6M82.5 17.5l-5.6 5.6M23.1 76.9l-5.6 5.6\" data-f2c-idx=\"1022\"></path></g></g><text x=\"50\" y=\"66\" text-anchor=\"middle\" font-family=\"Della Respira, serif\" font-style=\"italic\" font-size=\"40\" fill=\"currentColor\" data-f2c-idx=\"1023\" style=\"font-family:&quot;Della Respira&quot;, serif;font-size:40px;font-weight:400;color:rgb(230, 192, 141);text-align:start;\">B</text></svg>"} />
                 </div>
-                <div className={styles["div-131"]} data-preloader-word>{slots[85] ?? "Bordò"}</div>
+                <div className={styles["div-131"]}>{slots[85] ?? "Bordò"}</div>
               </div>
             </div>
           </div>
@@ -881,7 +881,7 @@ export default function Home({ slots = [] }: { slots?: string[] }) {
             </div>
           </div>
           <div className={styles["smoke-cursor"]}>
-            <div className={styles["canvas"]} data-smoke-canvas />
+            <div className={styles["canvas"]} />
           </div>
           <div className={styles["div-135"]}>
             <RemixButton slots={["Remix template"]} />
@@ -923,6 +923,6 @@ export default function Home({ slots = [] }: { slots?: string[] }) {
         </button>
       </div>
       <div className={styles["iframe"]} />
-    </div>
+    </>
   )
 }
