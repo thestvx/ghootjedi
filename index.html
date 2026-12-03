@@ -118,14 +118,19 @@ a[aria-label="Bordo, back to home"]::after {
         imgs[i].src = "/minilogo03.png";
         imgs[i].srcset = "/minilogo03.png";
       }
+      if (/BmlPwsbbvIak4UzoRUtHaSeO0fk/i.test(imgs[i].src || imgs[i].getAttribute("src") || "")) {
+        imgs[i].src = "/minilogo03.png";
+        imgs[i].srcset = "/minilogo03.png";
+      }
     }
 
-    var seals = document.querySelectorAll('[data-framer-name="Seal"]');
-    for (var s = 0; s < seals.length; s++) {
-      var seal = seals[s];
-      if (!seal.getAttribute("data-ghoot-seal")) {
-        seal.setAttribute("data-ghoot-seal", "1");
-        seal.style.position = seal.style.position || "relative";
+    var monograms = document.querySelectorAll('[data-framer-name="Monogram"]');
+    for (var s = 0; s < monograms.length; s++) {
+      var monogram = monograms[s];
+      var seal = monogram.parentElement;
+      if (!seal || seal.getAttribute("data-ghoot-seal")) continue;
+      seal.setAttribute("data-ghoot-seal", "1");
+      seal.style.position = seal.style.position || "relative";
         var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
         svg.setAttribute("viewBox", "0 0 100 100");
         svg.setAttribute("class", "ghoot-seal-words");
@@ -234,6 +239,9 @@ a[aria-label="Bordo, back to home"]::after {
   } else {
     run();
   }
+  var observer = new MutationObserver(function () { run(); });
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+  setTimeout(function () { observer.disconnect(); }, 20000);
   window.addEventListener("load", function () { setTimeout(run, 100); setTimeout(run, 1000); });
   setTimeout(run, 100);
   setTimeout(run, 1000);
