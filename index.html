@@ -627,31 +627,7 @@ a[aria-label="Ghoot Jedi, back to home"]::after {
       }
       h1.setAttribute('aria-label','Ghoot Jedi');
     }
-    var desertMap={
-      'W7LqTz63hVV468mUthmeHHfDxQ':'/desert/desert-16.jpg',
-      'HWQhPLWenE7Z150aYbotZmkYCk':'/desert/desert-17.jpg',
-      'GXErEY95PmQyfAD3GcWZaHGz0':'/desert/desert-11.jpg',
-      'pyCv2aEHs9UOqAfZ2n6r1dpvW9s':'/desert/desert-12.jpg',
-      'd09itwYi7Y8PyP2YGKaNcFwfZj0':'/desert/desert-10.jpg',
-      'EIfAm2NrwBNv5dn9Q4SbCwIiJI':'/desert/desert-18.jpg',
-      'usfAevqPeugZkIstvVfO4uaCng':'/desert/desert-14.jpg',
-      '5Yc7sVtPO1hgKw1UzWrhYimudpc':'/desert/desert-08.jpg',
-      'nRU7I69G3ybF1HdWq2IfZ2R2Y':'/desert/desert-15.jpg',
-      'wVXSzXVtsQyIedmXGqccbSBGgHk':'/desert/desert-05.jpg',
-      'KOuiKleh8z1vEnteYAchRMRYkeU':'/desert/desert-13.jpg',
-      'RcsZ2ZgJ0XWmHFFQjVi6vvfPs':'/desert/desert-11.jpg',
-      '090prrqeyUv29zUo4Cwgw0PyU':'/desert/desert-14.jpg'
-    };
-    document.querySelectorAll('img').forEach(function(img){
-      var src=img.getAttribute('src')||'';
-      Object.keys(desertMap).forEach(function(k){
-        if(src.indexOf(k)>=0){
-          img.setAttribute('src',desertMap[k]);
-          img.removeAttribute('srcset');
-          img.removeAttribute('sizes');
-        }
-      });
-    });
+    applyDesert();
     document.querySelectorAll('use[href="#svg-535995889_4315"]').forEach(function(use){
       var svg=use.closest('svg');
       if(svg && !svg.getAttribute('data-ghoot-fixed')){
@@ -680,6 +656,33 @@ a[aria-label="Ghoot Jedi, back to home"]::after {
       if(ringImg && ringImg.getAttribute('src')!=='/ring-text.svg'){ringImg.setAttribute('src','/ring-text.svg');}
     }
     if(Date.now()>end){mo.disconnect();}
+  }
+  function applyDesert(){
+    var desertMap={
+      'W7LqTz63hVV468mUthmeHHfDxQ':'/desert/desert-16.jpg',
+      'HWQhPLWenE7Z150aYbotZmkYCk':'/desert/desert-17.jpg',
+      'GXErEY95PmQyfAD3GcWZaHGz0':'/desert/desert-11.jpg',
+      'pyCv2aEHs9UOqAfZ2n6r1dpvW9s':'/desert/desert-12.jpg',
+      'd09itwYi7Y8PyP2YGKaNcFwfZj0':'/desert/desert-10.jpg',
+      'EIfAm2NrwBNv5dn9Q4SbCwIiJI':'/desert/desert-18.jpg',
+      'usfAevqPeugZkIstvVfO4uaCng':'/desert/desert-14.jpg',
+      '5Yc7sVtPO1hgKw1UzWrhYimudpc':'/desert/desert-08.jpg',
+      'nRU7I69G3ybF1HdWq2IfZ2R2Y':'/desert/desert-15.jpg',
+      'wVXSzXVtsQyIedmXGqccbSBGgHk':'/desert/desert-05.jpg',
+      'KOuiKleh8z1vEnteYAchRMRYkeU':'/desert/desert-13.jpg',
+      'RcsZ2ZgJ0XWmHFFQjVi6vvfPs':'/desert/desert-11.jpg',
+      '090prrqeyUv29zUo4Cwgw0PyU':'/desert/desert-14.jpg'
+    };
+    document.querySelectorAll('img').forEach(function(img){
+      var src=img.getAttribute('src')||'';
+      Object.keys(desertMap).forEach(function(k){
+        if(src.indexOf(k)>=0){
+          img.setAttribute('src',desertMap[k]);
+          img.removeAttribute('srcset');
+          img.removeAttribute('sizes');
+        }
+      });
+    });
   }
   var mo=new MutationObserver(fix);
   mo.observe(document.documentElement,{childList:true,subtree:true});
@@ -715,6 +718,10 @@ a[aria-label="Ghoot Jedi, back to home"]::after {
   document.addEventListener('DOMContentLoaded',fix);
   window.addEventListener('load',fix);
   setTimeout(fix,500);setTimeout(fix,1500);setTimeout(fix,3000);
+  applyDesert();
+  document.addEventListener('DOMContentLoaded',applyDesert);
+  window.addEventListener('pageshow', function(ev){ if(ev && ev.persisted){ location.reload(); } });
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden){ setTimeout(fix,50); setTimeout(forceHero,100); setTimeout(applyDesert,120); } });
 })();
 </script>
 </body>
