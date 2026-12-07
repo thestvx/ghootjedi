@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+  <defs>
+    <path id="ghootCircle" d="M 240,240 m -178,0 a 178,178 0 1,1 356,0 a 178,178 0 1,1 -356,0" fill="none"/>
+  </defs>
+  <text fill="#e0b070" font-family="Della Respira, Georgia, serif" font-size="27" letter-spacing="7">
+    <textPath href="#ghootCircle" startOffset="0%">GHOOT JEDI &#8226; TOURIST DESTINATION &#8226; OUED SOUF &#8226; </textPath>
+  </text>
+</svg>
