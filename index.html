@@ -730,6 +730,17 @@ a[aria-label="Ghoot Jedi, back to home"]::after {
       if(photo&&thumb){ thumb.style.display='none'; }
     });
   },400);
+  var seenCards={};
+  document.querySelectorAll('a[data-framer-name]').forEach(function(card){
+    var h3=card.querySelector('h3');
+    if(!h3) return;
+    var t=h3.textContent.trim().toUpperCase();
+    if(t!=='CAMPFIRE'&&t!=='STARGAZING') return;
+    if(seenCards[t]){
+      var wrap=card.closest('[class*="container"]')||card.parentElement;
+      if(wrap&&wrap!==document.body){ wrap.style.display='none'; }
+    } else { seenCards[t]=card; }
+  });
   setInterval(forceHero,400);
   document.addEventListener('DOMContentLoaded',fix);
   window.addEventListener('load',fix);
