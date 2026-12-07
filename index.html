@@ -606,5 +606,37 @@ a[aria-label="Ghoot Jedi, back to home"]::after {
 	<!-- Start of bodyEnd -->
     
     <!-- End of bodyEnd -->
+<script>
+(function(){
+  var end=Date.now()+15000;
+  function fix(){
+    var h1=document.querySelector('h1[aria-label]');
+    if(h1){
+      var divs=h1.querySelectorAll(':scope > div');
+      if(divs[0] && divs[0].textContent.trim()!=='Ghoot'){divs[0].textContent='Ghoot';}
+      if(divs[1]){
+        var spans=divs[1].querySelectorAll('span');
+        var letters='JEDI';
+        var cur=divs[1].textContent.replace(/\s/g,'');
+        if(spans.length && cur!=='JEDI'){
+          spans.forEach(function(sp,i){
+            if(i<letters.length){sp.textContent=letters[i];sp.style.opacity='1';sp.style.filter='none';sp.style.transform='none';}
+            else{sp.style.display='none';}
+          });
+        }
+      }
+      h1.setAttribute('aria-label','Ghoot Jedi');
+    }
+    var ring=document.querySelector('.framer-1h0jf7t');
+    if(ring){ring.style.transform='rotate(185.876deg)';}
+    if(Date.now()>end){mo.disconnect();}
+  }
+  var mo=new MutationObserver(fix);
+  mo.observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener('DOMContentLoaded',fix);
+  window.addEventListener('load',fix);
+  setTimeout(fix,500);setTimeout(fix,1500);setTimeout(fix,3000);
+})();
+</script>
 </body>
 </html>
