@@ -655,9 +655,12 @@ a[aria-label="Ghoot Jedi, back to home"]::after {
         st.textContent='@keyframes ghoot-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}';
         document.head.appendChild(st);
       }
+      ring.style.transform='rotate(185.876deg)';
       ring.style.animation='ghoot-spin 24s linear infinite';
+      var inner=ring.querySelector('[data-framer-background-image-wrapper]');
+      if(inner){inner.style.animation='ghoot-spin 24s linear infinite';}
       var ringImg=ring.querySelector('img');
-      if(ringImg && ringImg.getAttribute('src')!=='/ring-text.svg'){ringImg.setAttribute('src','/ring-text.svg');}
+      if(ringImg){ringImg.setAttribute('src','/ring-text.svg');ringImg.removeAttribute('srcset');}
     }
     if(Date.now()>end){mo.disconnect();}
   }

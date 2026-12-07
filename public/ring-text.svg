@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
   <defs>
-    <path id="ghootCircle" d="M 240,240 m -178,0 a 178,178 0 1,1 356,0 a 178,178 0 1,1 -356,0" fill="none"/>
+    <path id="ghootCircle" d="M 240,240 m -190,0 a 190,190 0 1,1 380,0 a 190,190 0 1,1 -380,0" fill="none"/>
   </defs>
-  <text fill="#e0b070" font-family="Della Respira, Georgia, serif" font-size="27" letter-spacing="7">
-    <textPath href="#ghootCircle" startOffset="0%">GHOOT JEDI &#8226; TOURIST DESTINATION &#8226; OUED SOUF &#8226; </textPath>
+  <circle cx="240" cy="240" r="168" fill="none" stroke="#e0b070" stroke-opacity="0.25" stroke-width="1.5"/>
+  <text fill="#e0b070" font-family="Georgia, 'Times New Roman', serif" font-size="28" letter-spacing="6" font-weight="400">
+    <textPath href="#ghootCircle" startOffset="0%">GHOOT JEDI &#8226; TOURIST DESTINATION &#8226; OUED SOUF &#8226; ALGERIA &#8226;</textPath>
   </text>
 </svg>
