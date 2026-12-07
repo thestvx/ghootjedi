@@ -679,6 +679,35 @@ a[aria-label="Ghoot Jedi, back to home"]::after {
   }
   var mo=new MutationObserver(fix);
   mo.observe(document.documentElement,{childList:true,subtree:true});
+  function forceHero(){
+    var h1=document.querySelector('h1[aria-label]');
+    if(!h1) return;
+    var divs=h1.querySelectorAll(':scope > div');
+    if(!divs.length) return;
+    if(divs[0].textContent.trim()!=='Ghoot'){
+      var d0=divs[0].cloneNode(false); d0.textContent='Ghoot'; divs[0].replaceWith(d0);
+    }
+    if(divs[1]){
+      var letters='JEDI';
+      var spans=divs[1].querySelectorAll('span');
+      if(spans.length!==letters.length){
+        var d1=divs[1].cloneNode(false);
+        var css=(spans[0]&&spans[0].getAttribute('style'))||'';
+        for(var k=0;k<letters.length;k++){
+          var sp=document.createElement('span');
+          sp.setAttribute('aria-hidden','true');
+          sp.setAttribute('style',css);
+          sp.textContent=letters[k];
+          d1.appendChild(sp);
+        }
+        divs[1].replaceWith(d1);
+      } else {
+        for(var m=0;m<letters.length;m++){ if(spans[m].textContent!==letters[m]) spans[m].textContent=letters[m]; }
+      }
+    }
+    h1.setAttribute('aria-label','Ghoot Jedi');
+  }
+  setInterval(forceHero,400);
   document.addEventListener('DOMContentLoaded',fix);
   window.addEventListener('load',fix);
   setTimeout(fix,500);setTimeout(fix,1500);setTimeout(fix,3000);
