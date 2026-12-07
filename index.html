@@ -2,7 +2,7 @@
 <!-- GHOOT JEDI -->
 <!-- Published Dec 1, 2026, 12:10 PM UTC -->
 <html dir="ltr">
-<head><script>window.__ghootBuild=1700000000;try{if(!localStorage.getItem("__ghoot_build")||+localStorage.getItem("__ghoot_build")<window.__ghootBuild){localStorage.setItem("__ghoot_build",String(window.__ghootBuild));if(!location.search.includes("b=1")){location.replace(location.pathname+"?b=1");}}}catch(e){}</script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<head><script>window.__ghootBuild=1700000200;try{if(!localStorage.getItem("__ghoot_build")||+localStorage.getItem("__ghoot_build")<window.__ghootBuild){localStorage.setItem("__ghoot_build",String(window.__ghootBuild));if(!location.search.includes("b=1")){location.replace(location.pathname+"?b=1");}}}catch(e){}</script><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width">
 	<meta name="generator" content="Framer b599969">
@@ -718,6 +718,18 @@ a[aria-label="Ghoot Jedi, back to home"]::after {
     }
     h1.setAttribute('aria-label','Ghoot Jedi');
   }
+  setInterval(function(){
+    document.querySelectorAll('h3').forEach(function(h){
+      var t=h.textContent.trim().toUpperCase();
+      if(t==='MOMENTS'||t==='WINE') h.textContent='CAMPFIRE';
+      else if(t==='DESSERTS') h.textContent='STARGAZING';
+    });
+    document.querySelectorAll('a[data-framer-name]').forEach(function(card){
+      var photo=card.querySelector('[data-framer-name="Photo"] img');
+      var thumb=card.querySelector('[data-framer-name="Thumb"] img');
+      if(photo&&thumb){ thumb.style.display='none'; }
+    });
+  },400);
   setInterval(forceHero,400);
   document.addEventListener('DOMContentLoaded',fix);
   window.addEventListener('load',fix);
