@@ -1,0 +1,5 @@
+/
+  Cache-Control: no-store
+
+/framer/*
+  Cache-Control: no-store
