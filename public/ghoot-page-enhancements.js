@@ -176,18 +176,17 @@
     }
   }
 
-  // Remove Journal links from the rendered DOM.
+  // Hide Journal navigation entries.
   const removeJournalLinks = () => {
     for (const anchor of document.querySelectorAll('a')) {
       const href = anchor.getAttribute('href') || ''
       if (href === './journal' || href === '/journal' || href.includes('/journal')) {
-        anchor.setAttribute('data-ghoot-journal-link', 'true')
-        anchor.style.display = 'none'
-        anchor.style.visibility = 'hidden'
-        anchor.style.pointerEvents = 'none'
-        anchor.style.width = '0'
-        anchor.style.height = '0'
-        anchor.style.overflow = 'hidden'
+        anchor.style.setProperty('display', 'none', 'important')
+        anchor.style.setProperty('visibility', 'hidden', 'important')
+        anchor.style.setProperty('width', '0', 'important')
+        anchor.style.setProperty('height', '0', 'important')
+        anchor.style.setProperty('overflow', 'hidden', 'important')
+        anchor.style.setProperty('pointer-events', 'none', 'important')
       }
     }
   }
