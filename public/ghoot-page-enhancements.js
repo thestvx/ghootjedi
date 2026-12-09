@@ -98,7 +98,7 @@
     replaceLeafText(main, {
       "Choose a date, your group size, and the experience you are interested in. We will confirm your visit details by email.":
         "Choose your preferred date and group size. Our team will reply by email to plan your desert visit.",
-      "FREE CANCELLATION UP TO 48 HOURS · £20 CONFIRMATION PER GROUP":
+      "DESERT EXPERIENCES · DETAILS CONFIRMED BY EMAIL":
         "DESERT EXPERIENCES · DETAILS CONFIRMED BY EMAIL",
       House: "Your visit",
       POLICIES: "GOOD TO KNOW",
