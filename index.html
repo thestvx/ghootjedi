@@ -109,7 +109,7 @@ a[data-ghoot-journal-link] { display: none !important; }
 </head>
 <body>
 <div id="ghoot-page-overlay" aria-hidden="true"><img src="/LOGO.png" alt="Ghoot Jedi"></div>
-<script>(function(){var ov=document.getElementById('ghoot-page-overlay');ov.classList.add('is-active');function hide(){ov.classList.remove('is-active')}if(document.readyState==='complete'){requestAnimationFrame(hide)}else{window.addEventListener('load',function(){requestAnimationFrame(hide)})}})()</script>
+<script>(function(){var ov=document.getElementById('ghoot-page-overlay');var start=Date.now();ov.classList.add('is-active');function hide(){var delay=Math.max(0,700-(Date.now()-start));setTimeout(function(){ov.classList.remove('is-active')},delay)}if(document.readyState==='complete'){hide()}else{window.addEventListener('load',hide)}})()</script>
 	<script async src="https://events.framer.com/script?v=2" data-fid="9def362c2bda1a24ebac2552c61e00c8a52b9316a146ce9eda209c925893e3ad" data-no-nt></script>
 	<!-- Start of bodyStart -->
     
