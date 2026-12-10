@@ -338,7 +338,6 @@
       if (!/^\.?\//.test(href) || href.startsWith("//")) return
       const url = new URL(href, window.location.href)
       if (url.origin !== window.location.origin) return
-      if (typeof window.ghootShowOverlay === "function") window.ghootShowOverlay()
       event.preventDefault()
       event.stopImmediatePropagation()
       window.location.assign(url.href)
