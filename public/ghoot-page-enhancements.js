@@ -167,21 +167,11 @@
   }
 
   const enhanceAboutGalleryVideo = (main) => {
-    const section = main.querySelector(".framer-O79nR .framer-1p5w87x")
-    if (!section) return false
-    if (section.querySelector("[data-ghoot-about-video]")) return true
+    const oldWrapper = main.querySelector("[data-ghoot-about-video]")
+    if (oldWrapper) oldWrapper.remove()
 
-    const wrapper = document.createElement("section")
-    wrapper.setAttribute("data-ghoot-about-video", "")
-    wrapper.style.cssText = "width:min(460px,72vw);margin:72px auto 24px;text-align:center;position:relative;z-index:3"
-
-    const eyebrow = document.createElement("p")
-    eyebrow.textContent = "IN MOTION"
-    eyebrow.style.cssText = "margin:0 0 10px;color:#e0b070;font-family:Inter,sans-serif;font-size:11px;letter-spacing:.28em"
-
-    const title = document.createElement("h2")
-    title.textContent = "A story in motion"
-    title.style.cssText = "margin:0 0 24px;color:#f4e4d6;font-family:'Della Respira',serif;font-size:clamp(24px,3vw,36px);font-weight:400;line-height:1.2"
+    const track = main.querySelector(".framer-1p5w87x .au-ps__track")
+    if (!track || track.querySelector("[data-ghoot-video-slide]")) return !!track
 
     const video = document.createElement("video")
     video.src = "/video/ghootjedi-video1.mp4"
@@ -193,12 +183,64 @@
     video.playsInline = true
     video.preload = "metadata"
     video.setAttribute("aria-label", "Ghoot Jedi desert film")
-    video.style.cssText = "display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;border:1px solid rgba(224,176,112,.35);box-shadow:0 18px 60px rgba(0,0,0,.45);background:#140304"
+    video.style.cssText = "display:block;width:100%;height:100%;object-fit:cover;pointer-events:auto"
 
-    wrapper.appendChild(eyebrow)
-    wrapper.appendChild(title)
-    wrapper.appendChild(video)
-    section.appendChild(wrapper)
+    const inner = document.createElement("div")
+    inner.className = "au-ps__in"
+    inner.appendChild(video)
+
+    const slide = document.createElement("div")
+    slide.className = "au-ps__slide"
+    slide.setAttribute("data-ghoot-video-slide", "")
+    slide.appendChild(inner)
+    track.appendChild(slide)
+
+    const count = main.querySelector(".au-ps__count")
+    const fixCount = () => {
+      if (count && !count.textContent.includes("05")) {
+        count.innerHTML = count.innerHTML.replace("/ 04", "/ 05").replace("/ 4", "/ 05")
+      }
+    }
+    if (count) {
+      new MutationObserver(fixCount).observe(count, { childList: true, subtree: true, characterData: true })
+      fixCount()
+    }
+
+    const next = main.querySelector(".au-ps__btn--n")
+    if (next && next.dataset.ghootVideoNav !== "true") {
+      next.dataset.ghootVideoNav = "true"
+      next.addEventListener(
+        "click",
+        (event) => {
+          const active = track.querySelector(".au-ps__slide.is-on") || track.children[0]
+          const videoSlide = track.querySelector("[data-ghoot-video-slide]")
+          if (!videoSlide || track.children.length < 5) return
+          if (active === videoSlide) {
+            track.children[0].scrollIntoView({ behavior: "smooth", inline: "center" })
+          } else if (active === track.children[track.children.length - 2]) {
+            videoSlide.scrollIntoView({ behavior: "smooth", inline: "center" })
+          } else {
+            return
+          }
+          event.preventDefault()
+          event.stopImmediatePropagation()
+        },
+        true
+      )
+    }
+
+    const syncVideoSlide = () => {
+      const center = track.scrollLeft + track.clientWidth / 2
+      const videoCenter = slide.offsetLeft + slide.offsetWidth / 2
+      const isOn = Math.abs(videoCenter - center) < slide.offsetWidth / 2
+      slide.classList.toggle("is-on", isOn)
+      slide.style.opacity = isOn ? "1" : "0.38"
+      slide.style.transform = isOn ? "scale(1)" : "scale(.94)"
+    }
+    track.addEventListener("scroll", syncVideoSlide, { passive: true })
+    window.addEventListener("resize", syncVideoSlide)
+    syncVideoSlide()
+
     video.play().catch(() => {})
     return true
   }
