@@ -117,6 +117,92 @@
     return true
   }
 
+  const enhanceContact = (main) => {
+    const hero = main.querySelector('[data-framer-name="Contact hero"]')
+    if (!hero || main.dataset.ghootContactEnhanced === "true") return !!main.dataset.ghootContactEnhanced
+
+    const heroPhoto = hero.querySelector("img")
+    if (heroPhoto) {
+      setImageSource(heroPhoto, "/gallery/gallery-03.jpg", "Desert road near Oued Souf")
+    }
+
+    const images = Array.from(main.querySelectorAll("img"))
+    const pattern = images.find((image) => (image.getAttribute("src") || "").includes("8RhuxH3m7ayZlykPcX4IxdY7hTE.png"))
+    if (pattern) {
+      setImageSource(pattern, "/gallery/gallery-01.jpg", "Palm oasis in Oued Souf")
+    }
+
+    const smallPhoto = images.find((image) => (image.getAttribute("src") || "").includes("desert-11.jpg"))
+    if (smallPhoto) {
+      setImageSource(smallPhoto, "/gallery/gallery-04.jpg", "Saharan dunes")
+    }
+
+    replaceBrandMarks(main)
+    replaceLeafText(main, {
+      "MAYFAIR · LONDON": "OUED SOUF · ALGERIA",
+      "+44 20 7946 0321": "+213795666361",
+    })
+
+    if (!main.querySelector("[data-ghoot-contact-strip]")) {
+      const strip = document.createElement("div")
+      strip.setAttribute("data-ghoot-contact-strip", "")
+      strip.style.cssText = "display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(900px,86vw);margin:0 auto 56px;padding:0 16px"
+      for (const source of ["/gallery/gallery-01.jpg", "/gallery/gallery-02.jpg", "/gallery/gallery-04.jpg"]) {
+        const image = document.createElement("img")
+        image.src = source
+        image.alt = "Ghoot Jedi desert gallery"
+        image.loading = "lazy"
+        image.style.cssText = "display:block;width:100%;height:220px;object-fit:cover;border:1px solid rgba(224,176,112,.28);border-radius:14px"
+        strip.appendChild(image)
+      }
+      const anchor = main.querySelector('[data-framer-name="Find us"]')
+      if (anchor && anchor.parentElement) {
+        anchor.parentElement.insertBefore(strip, anchor.nextSibling)
+      }
+    }
+
+    document.title = "Contact | Ghoot Jedi, Oued Souf, Algeria"
+    main.dataset.ghootContactEnhanced = "true"
+    return true
+  }
+
+  const enhanceAboutGalleryVideo = (main) => {
+    const section = main.querySelector(".framer-O79nR .framer-1p5w87x")
+    if (!section) return false
+    if (section.querySelector("[data-ghoot-about-video]")) return true
+
+    const wrapper = document.createElement("section")
+    wrapper.setAttribute("data-ghoot-about-video", "")
+    wrapper.style.cssText = "width:min(460px,72vw);margin:72px auto 24px;text-align:center;position:relative;z-index:3"
+
+    const eyebrow = document.createElement("p")
+    eyebrow.textContent = "IN MOTION"
+    eyebrow.style.cssText = "margin:0 0 10px;color:#e0b070;font-family:Inter,sans-serif;font-size:11px;letter-spacing:.28em"
+
+    const title = document.createElement("h2")
+    title.textContent = "A story in motion"
+    title.style.cssText = "margin:0 0 24px;color:#f4e4d6;font-family:'Della Respira',serif;font-size:clamp(24px,3vw,36px);font-weight:400;line-height:1.2"
+
+    const video = document.createElement("video")
+    video.src = "/video/ghootjedi-video1.mp4"
+    video.poster = "/gallery/gallery-01.jpg"
+    video.controls = true
+    video.autoplay = true
+    video.loop = true
+    video.muted = true
+    video.playsInline = true
+    video.preload = "metadata"
+    video.setAttribute("aria-label", "Ghoot Jedi desert film")
+    video.style.cssText = "display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;border:1px solid rgba(224,176,112,.35);box-shadow:0 18px 60px rgba(0,0,0,.45);background:#140304"
+
+    wrapper.appendChild(eyebrow)
+    wrapper.appendChild(title)
+    wrapper.appendChild(video)
+    section.appendChild(wrapper)
+    video.play().catch(() => {})
+    return true
+  }
+
   const applyCurrentRoute = () => {
     const path = currentPath()
     if (path === "/journal" || path.startsWith("/journal/")) {
@@ -140,8 +226,12 @@
     }
 
     if (path === "/about") {
-      if (!main.querySelector(".framer-O79nR .framer-1p5w87x")) return
-      appliedPath = path
+      if (enhanceAboutGalleryVideo(main)) appliedPath = path
+      return
+    }
+
+    if (path === "/contact") {
+      if (enhanceContact(main)) appliedPath = path
       return
     }
 
