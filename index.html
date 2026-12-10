@@ -3,7 +3,7 @@
 <!-- Published Dec 1, 2026, 12:10 PM UTC -->
 <html dir="ltr">
 <head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<style id="ghoot-loading-style">html{background:#140304!important}#ghoot-page-overlay{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#140304;opacity:0;visibility:hidden;pointer-events:none}#ghoot-page-overlay.is-active{opacity:1;visibility:visible;pointer-events:auto}#ghoot-page-overlay img{width:96px;height:96px;object-fit:contain;animation:ghootLoadingPulse 1.6s ease-in-out infinite}@keyframes ghootLoadingPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.96)}}</style>
+<style id="ghoot-loading-style">html{background:#140304!important}.au-pl{display:none!important}#ghoot-page-overlay{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#140304;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-14px);transition:opacity .7s ease,transform .7s cubic-bezier(.65,0,.35,1),visibility 0s linear .7s}#ghoot-page-overlay.is-active{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);transition:opacity .3s ease,visibility 0s}#ghoot-page-overlay img{width:96px;height:96px;object-fit:contain;animation:ghootLoadingPulse 1.6s ease-in-out infinite}@keyframes ghootLoadingPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.72;transform:scale(.97)}}</style>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width">
 	<meta name="generator" content="Framer b599969">
@@ -109,7 +109,7 @@ a[data-ghoot-journal-link] { display: none !important; }
 </head>
 <body>
 <div id="ghoot-page-overlay" aria-hidden="true"><img src="/LOGO.png" alt="Ghoot Jedi"></div>
-<script>(function(){var ov=document.getElementById('ghoot-page-overlay');var start=Date.now();ov.classList.add('is-active');function hide(){var delay=Math.max(0,700-(Date.now()-start));setTimeout(function(){ov.classList.remove('is-active')},delay)}if(document.readyState==='complete'){hide()}else{window.addEventListener('load',hide)}})()</script>
+<script>(function(){var ov=document.getElementById('ghoot-page-overlay');var start=Date.now();ov.style.transition='none';ov.classList.add('is-active');requestAnimationFrame(function(){requestAnimationFrame(function(){ov.style.transition=''})});function hide(){var delay=Math.max(0,700-(Date.now()-start));setTimeout(function(){ov.classList.remove('is-active')},delay)}if(document.readyState==='complete'){hide()}else{window.addEventListener('load',hide)}})()</script>
 	<script async src="https://events.framer.com/script?v=2" data-fid="9def362c2bda1a24ebac2552c61e00c8a52b9316a146ce9eda209c925893e3ad" data-no-nt></script>
 	<!-- Start of bodyStart -->
     
