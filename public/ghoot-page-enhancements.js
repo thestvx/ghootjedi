@@ -289,6 +289,23 @@
     })
   }
 
+  document.addEventListener(
+    "click",
+    (event) => {
+      if (!(event.target instanceof Element) || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      const anchor = event.target.closest("a[href]")
+      if (!anchor || anchor.target && anchor.target !== "_self") return
+      const href = anchor.getAttribute("href") || ""
+      if (!/^\.?\//.test(href) || href.startsWith("//")) return
+      const url = new URL(href, window.location.href)
+      if (url.origin !== window.location.origin) return
+      event.preventDefault()
+      event.stopImmediatePropagation()
+      window.location.assign(url.href)
+    },
+    true
+  )
+
   document.addEventListener("framer:pageview", () => {
     appliedPath = ""
     scheduleRouteEnhancement()
