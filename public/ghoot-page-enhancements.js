@@ -245,6 +245,40 @@
     return true
   }
 
+  const enhanceHome = (main) => {
+    if (main.dataset.ghootHomeEnhanced === "true") return true
+    for (const anchor of main.querySelectorAll('a[href="./about#chef"], a[href="/about#chef"]')) {
+      anchor.style.setProperty("display", "none", "important")
+    }
+
+    const setRollLabel = (anchor, oldLabel, label) => {
+      const letters = Array.from(label)
+      for (const span of anchor.querySelectorAll(".au-rl__a, .au-rl__b")) {
+        span.innerHTML = letters
+          .map((letter, index) => `<i class="au-rl__ch" style="--i:${index}">${letter === " " ? "&nbsp;" : letter}</i>`)
+          .join("")
+      }
+      for (const span of anchor.querySelectorAll("span.framer-text")) {
+        if (span.textContent.trim() === oldLabel) span.textContent = label
+      }
+    }
+
+    const cards = [
+      ["Alla Carta", "GALLERY", "GALLERY", "/gallery"],
+      ["Pranzo", "CULTURE", "CULTURE", "/about"],
+      ["Vino", "CAMPFIRE", "SELECTION", "/menus"],
+      ["Dolci", "STARGAZING", "RESERVATIONS", "/reservations"],
+    ]
+    for (const [name, oldLabel, label, href] of cards) {
+      for (const anchor of main.querySelectorAll(`a[name="${name}"]`)) {
+        anchor.setAttribute("href", href)
+        setRollLabel(anchor, oldLabel, label)
+      }
+    }
+    main.dataset.ghootHomeEnhanced = "true"
+    return true
+  }
+
   const applyCurrentRoute = () => {
     const path = currentPath()
     if (path === "/journal" || path.startsWith("/journal/")) {
@@ -256,6 +290,11 @@
     if (!main) return
 
     document.documentElement.dataset.ghootPage = path
+
+    if (path === "/") {
+      if (enhanceHome(main)) appliedPath = path
+      return
+    }
 
     if (path === "/gallery") {
       if (enhanceGallery(main)) appliedPath = path
@@ -285,11 +324,11 @@
     scheduled = true
     window.requestAnimationFrame(() => {
       scheduled = false
-      if (currentPath() !== appliedPath) applyCurrentRoute()
+      applyCurrentRoute()
     })
   }
 
-  document.addEventListener(
+  window.addEventListener(
     "click",
     (event) => {
       if (!(event.target instanceof Element) || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -299,6 +338,7 @@
       if (!/^\.?\//.test(href) || href.startsWith("//")) return
       const url = new URL(href, window.location.href)
       if (url.origin !== window.location.origin) return
+      if (typeof window.ghootShowOverlay === "function") window.ghootShowOverlay()
       event.preventDefault()
       event.stopImmediatePropagation()
       window.location.assign(url.href)
@@ -329,7 +369,10 @@
   const removeJournalLinks = () => {
     for (const anchor of document.querySelectorAll('a')) {
       const href = anchor.getAttribute('href') || ''
-      if (href === './journal' || href === '/journal' || href.includes('/journal')) {
+      const isJournal = href === './journal' || href === '/journal' || href.includes('/journal')
+      const isMeetHost = (anchor.textContent || '').toUpperCase().includes('MEET THE HOST')
+      if ((isJournal || isMeetHost) && anchor.dataset.ghootHiddenLink !== 'true') {
+        anchor.dataset.ghootHiddenLink = 'true'
         anchor.style.setProperty('display', 'none', 'important')
         anchor.style.setProperty('visibility', 'hidden', 'important')
         anchor.style.setProperty('width', '0', 'important')
